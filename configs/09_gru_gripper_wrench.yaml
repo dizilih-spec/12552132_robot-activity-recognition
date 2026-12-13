@@ -1,0 +1,10 @@
+# Bidirectional GRU on gripper opening + force/torque.
+name: 09_gru_gripper_wrench
+architecture: gru
+model_hyperparameters: {hidden_channels: 64, number_of_layers: 2, dropout: 0.2}
+preprocessing:
+  sequence_length: 64
+  include_duration_channel: true
+  channel_groups: [gripper_positions, measured_wrench]
+augmentation: {minimum_crop_fraction: 0.85, jitter_standard_deviation: 0.03, scaling_standard_deviation: 0.05}
+optimization: {number_of_epochs: 80, training_batch_size: 32, learning_rate: 0.001}

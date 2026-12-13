@@ -1,0 +1,6 @@
+# Baseline: plain 1D-CNN, no data augmentation.
+name: 01_cnn_baseline
+architecture: cnn
+model_hyperparameters: {hidden_channels: 64, number_of_blocks: 3, kernel_size: 5, dropout: 0.2}
+preprocessing: {sequence_length: 64, include_duration_channel: true}
+optimization: {number_of_epochs: 80, training_batch_size: 32, learning_rate: 0.001}

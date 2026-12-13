@@ -1,0 +1,7 @@
+# TCN over all channels + dedicated gripper branch (gear-size cue).
+name: 05_two_branch_augmented
+architecture: two_branch
+model_hyperparameters: {hidden_channels: 64, number_of_blocks: 4, gripper_hidden_channels: 16, dropout: 0.2}
+preprocessing: {sequence_length: 64, include_duration_channel: true}
+augmentation: {minimum_crop_fraction: 0.85, jitter_standard_deviation: 0.03, scaling_standard_deviation: 0.05}
+optimization: {number_of_epochs: 80, training_batch_size: 32, learning_rate: 0.001}

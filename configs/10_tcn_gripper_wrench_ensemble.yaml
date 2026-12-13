@@ -1,0 +1,12 @@
+# Soft-voting ensemble of 5 TCNs (config 08) with different seeds.
+name: 10_tcn_gripper_wrench_ensemble
+architecture: tcn
+model_hyperparameters: {hidden_channels: 64, number_of_blocks: 4, kernel_size: 3,
+  dropout: 0.2}
+preprocessing:
+  sequence_length: 64
+  include_duration_channel: true
+  channel_groups: [gripper_positions, measured_wrench]
+augmentation: {minimum_crop_fraction: 0.85, jitter_standard_deviation: 0.03, scaling_standard_deviation: 0.05}
+optimization: {number_of_epochs: 80, training_batch_size: 32, learning_rate: 0.001}
+ensemble_size: 5

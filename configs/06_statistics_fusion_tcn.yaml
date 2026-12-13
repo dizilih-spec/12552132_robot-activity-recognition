@@ -1,0 +1,11 @@
+# TCN + summary-statistics branch (motivated by RF feature importances), all channels.
+name: 06_statistics_fusion_tcn
+architecture: statistics_fusion
+model_hyperparameters:
+  backbone: tcn
+  backbone_hyperparameters: {hidden_channels: 64, number_of_blocks: 4, dropout: 0.2}
+  statistics_hidden_channels: 64
+  dropout: 0.3
+preprocessing: {sequence_length: 64, include_duration_channel: true, channel_groups: null}
+augmentation: {minimum_crop_fraction: 0.85, jitter_standard_deviation: 0.03, scaling_standard_deviation: 0.05}
+optimization: {number_of_epochs: 80, training_batch_size: 32, learning_rate: 0.001}

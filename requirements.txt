@@ -1,0 +1,9 @@
+# Python >= 3.11 (tested with 3.11 in CI and 3.13 locally)
+numpy>=1.26
+torch>=2.2
+scikit-learn>=1.4
+pyyaml>=6.0
+matplotlib>=3.8
+# development
+pytest>=8.0
+ruff>=0.5

@@ -1,0 +1,15 @@
+# Data and model artefacts are distributed via GitHub Releases, never committed.
+/data/
+*.npz
+*.zip
+*.pt
+*.pth
+runs/**/model.pt
+
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.ipynb_checkpoints/
+wandb/
